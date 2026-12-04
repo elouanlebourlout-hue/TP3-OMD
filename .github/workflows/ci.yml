@@ -28,3 +28,11 @@ jobs:
       - name: Generate site and reports
         working-directory: tpmaven
         run: mvn site
+
+      - name: Upload site and JAR artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tpmaven-build-artifacts
+          path: |
+            tpmaven/target/site/
+            tpmaven/target/*.jar
