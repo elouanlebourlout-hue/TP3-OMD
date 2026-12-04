@@ -4,6 +4,9 @@ on:
   push:
     branches: [ "**" ]
   pull_request:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
 
 jobs:
   build-and-test:
@@ -29,10 +32,12 @@ jobs:
         working-directory: tpmaven
         run: mvn site
 
-      - name: Upload site and JAR artifacts
+      - name: Upload site, JAR and ZIP artifacts
         uses: actions/upload-artifact@v4
         with:
           name: tpmaven-build-artifacts
           path: |
             tpmaven/target/site/
             tpmaven/target/*.jar
+            tpmaven/target/*.zip
+            tpmaven/CHANGELOG.md
