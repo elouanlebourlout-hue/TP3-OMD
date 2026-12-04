@@ -1,0 +1,39 @@
+image: maven:3.9-eclipse-temurin-23
+
+stages:
+  - test
+  - quality
+  - site
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository/
+
+unit-tests:
+  stage: test
+  script:
+    - cd tpmaven
+    - mvn clean verify
+
+sonar-analysis:
+  stage: quality
+  dependencies:
+    - unit-tests
+  script:
+    - cd tpmaven
+    - mvn sonar:sonar "-Dsonar.host.url=$SONAR_HOST_URL" "-Dsonar.token=$SONAR_TOKEN"
+  allow_failure: true
+
+build-site:
+  stage: site
+  script:
+    - cd tpmaven
+    - mvn site
+  artifacts:
+    paths:
+      - tpmaven/target/site/
+      - tpmaven/CHANGELOG.md
+    expire_in: 1 week
