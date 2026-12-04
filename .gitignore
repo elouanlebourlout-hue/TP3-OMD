@@ -26,3 +26,5 @@ replay_pid*
 tpmaven/tasks.pdf
 tpmaven/.okhttpcache/
 tpmaven/logs/
+
+tpmaven/target/

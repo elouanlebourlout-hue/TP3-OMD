@@ -16,7 +16,7 @@ public class TaskTest {
         assertFalse(task.isCompleted());
 
         task.setTitle("Nouveau titre");
-        task.setDescription_("Nouvelle description");
+        task.setDescription("Nouvelle description");
         task.setCompleted(true);
 
         assertEquals("Nouveau titre", task.getTitle());
